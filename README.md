@@ -19,6 +19,10 @@ php artisan serve
 
 Ouvrir ensuite `http://127.0.0.1:8000`. La base SQLite est configurée par défaut. Les nouveaux comptes sont créés avec le rôle `user`.
 
+## Cahier de tâches étudiants
+
+Le PDF [BRIKOL — tâches étudiants](docs/BRIKOL-taches-etudiants.pdf) contient une tâche commune de migrations à réaliser par tous, puis des missions individuelles distinctes à attribuer aux étudiants. Les livraisons se font par branches et Pull Requests.
+
 ## Accès administrateur
 
 Pour promouvoir un compte existant, modifiez son rôle dans la base de données :
