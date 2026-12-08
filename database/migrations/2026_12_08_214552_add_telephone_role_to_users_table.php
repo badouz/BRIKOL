@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -10,17 +9,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('phone')->nullable()->unique();
-            $table->string('language')->nullable();
-            $table->string('status')->default('active');
+            $table->string('telephone', 20)->nullable();
+            $table->string('role')->default('client')->index();
+            $table->string('langue')->default('fr');
+            $table->string('statut')->default('actif');
         });
     }
 
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropUnique(['phone']);
-            $table->dropColumn(['phone', 'language', 'status']);
+            $table->dropIndex(['role']);
+            $table->dropColumn(['telephone', 'role', 'langue', 'statut']);
         });
     }
 };
