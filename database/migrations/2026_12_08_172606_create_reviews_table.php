@@ -10,21 +10,15 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::create('reviews', function (Blueprint $table) {
-        $table->id();
-
-        $table->foreignId('booking_id')
-              ->constrained('bookings')
-              ->cascadeOnDelete();
-
-        $table->unsignedTinyInteger('rating');
-        $table->text('comment')->nullable();
-        $table->string('moderation_status');
-
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('reviews', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('booking_id')->unique()->constrained('bookings')->cascadeOnDelete(); 
+            $table->unsignedTinyInteger('rating');
+            $table->text('comment')->nullable();
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

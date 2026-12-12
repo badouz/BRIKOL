@@ -10,24 +10,19 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::create('neighborhoods', function (Blueprint $table) {
-        $table->id();
-
-        $table->foreignId('city_id')
-              ->constrained('cities')
-              ->cascadeOnDelete();
-
-        $table->string('name');
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('cities', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('neighborhoods');
+        Schema::dropIfExists('cites');
     }
 };
