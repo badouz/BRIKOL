@@ -10,10 +10,11 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-
-            $table->string('nom')->unique();
-            $table->text('description')->nullable();
-
+            $table->string('libelle_fr'); 
+            $table->string('libelle_ar'); 
+            $table->string('icone')->nullable(); 
+            $table->integer('ordre')->default(0);
+            $table->boolean('actif')->default(true);
             $table->timestamps();
         });
     }

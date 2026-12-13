@@ -3,17 +3,50 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use App\Models\Categorie;
 
 class CategorieSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('categories')->insert([
-            ['nom' => 'Plomberie', 'description' => 'Reparation fuites et installation sanitaire', 'created_at' => now(), 'updated_at' => now()],
-            ['nom' => 'Electricite', 'description' => 'Installation et reparation electrique', 'created_at' => now(), 'updated_at' => now()],
-            ['nom' => 'Menuiserie', 'description' => 'Bois, portes et meubles', 'created_at' => now(), 'updated_at' => now()],
-            ['nom' => 'Peinture', 'description' => 'Peinture interieure et exterieure', 'created_at' => now(), 'updated_at' => now()],
+        Categorie::create([
+            'libelle_fr' => 'Plombier',
+            'libelle_ar' => 'سباك',
+            'icone' => '🔧',
+            'ordre' => 1,
+            'actif' => true,
+        ]);
+
+        Categorie::create([
+            'libelle_fr' => 'Électricien',
+            'libelle_ar' => 'كهربائي',
+            'icone' => '⚡',
+            'ordre' => 2,
+            'actif' => true,
+        ]);
+
+        Categorie::create([
+            'libelle_fr' => 'Menuisier',
+            'libelle_ar' => 'نجار',
+            'icone' => '🪚',
+            'ordre' => 3,
+            'actif' => true,
+        ]);
+
+        Categorie::create([
+            'libelle_fr' => 'Peintre',
+            'libelle_ar' => 'صباغ',
+            'icone' => '🎨',
+            'ordre' => 4,
+            'actif' => true,
+        ]);
+
+        Categorie::create([
+            'libelle_fr' => 'Climatisation',
+            'libelle_ar' => 'تكييف',
+            'icone' => '❄️',
+            'ordre' => 5,
+            'actif' => false,
         ]);
     }
 }
