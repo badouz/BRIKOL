@@ -31,11 +31,21 @@ class Category extends Model
 
     public function children()
     {
-        return $this->hasMany(Category::class, 'parent_id');
+        return $this->hasMany(Category::class, 'parent_id')->orderBy('display_order');
     }
 
     public function artisans()
     {
         return $this->belongsToMany(Artisan::class);
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('active', true);
+    }
+
+    public function scopeParents($query)
+    {
+        return $query->whereNull('parent_id');
     }
 }

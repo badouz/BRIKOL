@@ -232,8 +232,8 @@
     <nav class="header-links" aria-label="Navigation principale">
         @if(Route::has('directory.index'))
             <a href="{{ route('directory.index') }}" class="{{ request()->routeIs('directory.*') ? 'is-active' : '' }}">Annuaire</a>
+            <a href="{{ route('directory.index') }}" class="{{ request()->routeIs('directory.*') ? 'is-active' : '' }}">Cat&eacute;gories</a>
         @endif
-        <a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'is-active' : '' }}">Cat&eacute;gories</a>
         <a href="{{ route('home') }}#fonctionnement">Comment &ccedil;a marche</a>
         @if(Route::has('locale.switch'))
             <a href="{{ route('locale.switch', $locale === 'ar' ? 'fr' : 'ar') }}">{{ $locale === 'ar' ? 'FR' : 'العربية' }}</a>

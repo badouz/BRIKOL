@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -9,11 +9,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth', 'role:admin'])
-    ->prefix('admin')
-    ->name('admin.')
-    ->group(function () {
-        Route::resource('categories', AdminCategoryController::class)->except(['show']);
-        Route::post('categories/{category}/toggle', [AdminCategoryController::class, 'toggle'])
-            ->name('categories.toggle');
-    });
+Route::middleware(['auth', 'role:admin,agent'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('categories', CategoryController::class);
+    Route::post('categories/{category}/toggle', [CategoryController::class, 'toggle'])->name('categories.toggle');
+});
