@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ArtisanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,3 +19,5 @@ Route::resource('categories', CategoryController::class)->only(['index', 'show']
 foreach (glob(__DIR__.'/tasks/*.php') as $taskRoutes) {
     require $taskRoutes;
 }
+Route::get('/artisans', [ArtisanController::class, 'index'])
+    ->name('artisans.index');
