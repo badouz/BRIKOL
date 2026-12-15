@@ -2,10 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Artisan extends Model
 {
+    public const STATUS_PENDING = 'pending';
+    public const STATUS_APPROVED = 'approved';
+    public const STATUS_SUSPENDED = 'suspended';
+    public const STATUS_REJECTED = 'rejected';
+
     protected $fillable = [
         'user_id',
         'metier',
@@ -17,6 +23,25 @@ class Artisan extends Model
         'average_rating',
         'whatsapp_number',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'experience' => 'integer',
+            'verified' => 'boolean',
+            'average_rating' => 'float',
+        ];
+    }
+
+    public function scopeApproved(Builder $query): Builder
+    {
+        return $query->where('validation_status', self::STATUS_APPROVED);
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->validation_status === self::STATUS_APPROVED;
+    }
 
     public function user()
     {
@@ -50,7 +75,7 @@ class Artisan extends Model
 
     public function reviews()
     {
-        return $this->hasMany(Review::class);
+        return $this->hasManyThrough(Review::class, Booking::class);
     }
 
     public function portfolioImages()

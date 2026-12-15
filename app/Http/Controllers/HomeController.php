@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Category;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        return view('home');
+        $categories = Category::where('active', true)
+            ->whereNull('parent_id')
+            ->orderBy('display_order')
+            ->take(6)
+            ->get();
+
+        return view('home', compact('categories'));
     }
 }

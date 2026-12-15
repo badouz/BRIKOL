@@ -6,6 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
+    public const STATUS_PENDING = 'pending';
+    public const STATUS_ACCEPTED = 'accepted';
+    public const STATUS_REFUSED = 'refused';
+    public const STATUS_RESCHEDULED = 'rescheduled';
+    public const STATUS_COMPLETED = 'completed';
+    public const STATUS_CANCELLED = 'cancelled';
+
     protected $fillable = [
         'client_id',
         'artisan_id',
@@ -20,10 +27,13 @@ class Booking extends Model
         'history',
     ];
 
-    protected $casts = [
-        'scheduled_date' => 'date',
-        'history' => 'array',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'scheduled_date' => 'date',
+            'history' => 'array',
+        ];
+    }
 
     public function client()
     {

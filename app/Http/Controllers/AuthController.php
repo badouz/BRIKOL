@@ -49,6 +49,18 @@ class AuthController extends Controller
 
     private function destination(User $user): RedirectResponse
     {
-        return redirect()->route($user->role === 'admin' ? 'admin.dashboard' : 'user.dashboard');
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->isArtisan() && \Illuminate\Support\Facades\Route::has('artisan.dashboard')) {
+            return redirect()->route('artisan.dashboard');
+        }
+
+        if ($user->isAgent() && \Illuminate\Support\Facades\Route::has('agent.artisans.index')) {
+            return redirect()->route('agent.artisans.index');
+        }
+
+        return redirect()->route('user.dashboard');
     }
 }

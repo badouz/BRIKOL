@@ -16,6 +16,14 @@ class Category extends Model
         'active',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'display_order' => 'integer',
+            'active' => 'boolean',
+        ];
+    }
+
     public function parent()
     {
         return $this->belongsTo(Category::class, 'parent_id');
