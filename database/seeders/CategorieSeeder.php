@@ -42,11 +42,11 @@ class CategorieSeeder extends Seeder
         ]);
 
         Categorie::create([
-            'libelle_fr' => 'Climatisation',
-            'libelle_ar' => 'تكييف',
-            'icone' => '❄️',
-            'ordre' => 5,
-            'actif' => false,
-        ]);
+    'libelle_fr' => 'Maçon',
+    'libelle_ar' => 'بناي',
+    'icone' => '🧱',
+    'ordre' => 5,
+    'actif' => true,
+]);
     }
 }
