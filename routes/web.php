@@ -1,17 +1,22 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\CategorieController;
 
-Route::get('/', fn () => view('home'))->name('home');
 
-Route::middleware('guest')->group(function () {
-    Route::get('/connexion', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/connexion', [AuthController::class, 'login'])->name('login.store');
-    Route::get('/inscription', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/inscription', [AuthController::class, 'register'])->name('register.store');
-});
+/*
+|--------------------------------------------------------------------------
+| Routes communes BRIKOL
+|--------------------------------------------------------------------------
+| Ne modifiez pas ce fichier pour les missions T02 à T12 :
+| chaque mission dispose de son propre fichier dans routes/tasks/.
+*/
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::resource('categories', CategoryController::class)->only(['index', 'show']);
 
 Route::post('/deconnexion', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::get('/admin', fn () => view('admin.dashboard'))->middleware(['auth', 'role:admin'])->name('admin.dashboard');
@@ -22,3 +27,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('categories/{categorie}/toggle', [CategorieController::class, 'toggle'])
         ->name('categories.toggle');
 });
+foreach (glob(__DIR__.'/tasks/*.php') as $taskRoutes) {
+    require $taskRoutes;
+}

@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             ArtisanSeeder::class,
             ReservationSeeder::class,
+            CitySeeder::class,
         ]);
     }
 }

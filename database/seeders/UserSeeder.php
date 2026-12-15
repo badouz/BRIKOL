@@ -41,6 +41,16 @@ class UserSeeder extends Seeder
                 'statut' => 'actif',
                 'created_at' => now(), 'updated_at' => now(),
             ],
+            [
+                'name' => 'Agent Terrain',
+                'email' => 'agent@demo.com',
+                'password' => Hash::make('password'),
+                'telephone' => '0600000004',
+                'role' => 'agent',
+                'langue' => 'fr',
+                'statut' => 'actif',
+                'created_at' => now(), 'updated_at' => now(),
+            ],
         ]);
     }
 }

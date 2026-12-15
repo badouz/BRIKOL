@@ -10,11 +10,11 @@ class ArtisanSeeder extends Seeder
     public function run(): void
     {
         $artisanUser = DB::table('users')->where('email', 'artisan@demo.com')->first();
-        $categorie = DB::table('categories')->where('libelle_fr', 'Plombier')->first() 
+        $categorie = DB::table('categories')->where('libelle_fr', 'Plombier')->first()
                      ?? DB::table('categories')->first();
-        $ville = DB::table('villes')->where('nom', 'Ben Guerir')->first() 
+        $ville = DB::table('villes')->where('nom', 'Ben Guerir')->first()
                  ?? DB::table('villes')->first();
-        $quartier = DB::table('quartiers')->where('nom', 'Centre')->first() 
+        $quartier = DB::table('quartiers')->where('nom', 'Centre')->first()
                     ?? DB::table('quartiers')->first();
 
         $profilId = DB::table('artisan_profiles')->insertGetId([
