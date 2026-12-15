@@ -10,7 +10,7 @@
         <span class="hero-tag"><i></i> La plateforme locale &agrave; Ben Guerir</span>
         <h1>Le bon artisan.<br>Pr&egrave;s de <em>chez vous.</em></h1>
         <p>Plomberie, &eacute;lectricit&eacute;, peinture et plus encore. Trouvez facilement la bonne personne, pr&egrave;s de chez vous.</p>
-        <form class="searchbox" action="{{ Route::has('directory.index') ? route('directory.index') : route('categories.index') }}" method="get">
+        <form class="searchbox" action="{{ Route::has('directory.index') ? route('directory.index') : route('home') }}" method="get">
             <span class="search-mark" aria-hidden="true">&#9906;</span>
             <input aria-label="Rechercher un artisan" name="q" placeholder="Quel service recherchez-vous ?">
             <button class="button" type="submit">Trouver un artisan <span aria-hidden="true">&rarr;</span></button>
@@ -26,11 +26,11 @@
 </section>
 
 <section class="section" id="categories">
-    <div class="section-heading"><div><p class="eyebrow">Un coup de main ?</p><h2>Trouvez le bon savoir-faire</h2><p>Choisissez une cat&eacute;gorie pour commencer.</p></div><a class="text-link" href="{{ route('categories.index') }}">D&eacute;couvrir les services &rarr;</a></div>
+    <div class="section-heading"><div><p class="eyebrow">Un coup de main ?</p><h2>Trouvez le bon savoir-faire</h2><p>Choisissez une cat&eacute;gorie pour commencer.</p></div><a class="text-link" href="{{ Route::has('directory.index') ? route('directory.index') : route('home') }}">D&eacute;couvrir les services &rarr;</a></div>
     <div class="categories">
         @if(isset($categories) && $categories->isNotEmpty())
             @foreach($categories as $category)
-                <a class="category" href="{{ route('categories.show', $category) }}">
+                <a class="category" href="{{ Route::has('directory.index') ? route('directory.index', ['category' => $category->id]) : route('home') }}">
                     <span class="category-icon">{{ $category->icon ?: '🔧' }}</span>
                     <strong>{{ $category->name_fr }}</strong>
                     <small>{{ $category->name_ar ?: 'Artisans locaux' }}</small>
