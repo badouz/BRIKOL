@@ -36,5 +36,41 @@
         :value="($stats['artisans_total'] ?? 0) . ' profils'"
         :hint="($stats['artisans_pending'] ?? 0) . ' en attente de validation.'"
     />
+    <x-stat-card label="Artisans validés" :value="$stats['artisans_approved']" />
+<x-stat-card label="Réservations" :value="$stats['bookings_total']" />
+
+<h2 style="margin:28px 0 12px">Artisans en attente</h2>
+@if($pendingArtisans->isEmpty())
+    <x-empty-state title="Rien en attente" message="Tous les profils ont été traités." />
+@else
+    <div class="table-wrap"><table class="table">
+        <thead><tr><th>Nom</th><th>Métier</th><th></th></tr></thead>
+        <tbody>
+        @foreach($pendingArtisans as $a)
+            <tr><td>{{ $a->user->name ?? '—' }}</td><td>{{ $a->metier }}</td>
+                <td><a class="button button-sm" href="{{ route('admin.artisans.index', ['status' => 'pending']) }}">Traiter</a></td></tr>
+        @endforeach
+        </tbody>
+    </table></div>
+@endif
+
+<h2 style="margin:28px 0 12px">Réservations récentes</h2>
+@if($recentBookings->isEmpty())
+    <x-empty-state title="Aucune réservation" message="Les demandes récentes apparaîtront ici." />
+@else
+    <div class="table-wrap"><table class="table">
+        <thead><tr><th>Client</th><th>Artisan</th><th>Date</th><th>Statut</th></tr></thead>
+        <tbody>
+        @foreach($recentBookings as $b)
+            <tr>
+                <td>{{ $b->client->name ?? $b->guest_name ?? '—' }}</td>
+                <td>{{ $b->artisan->user->name ?? '—' }}</td>
+                <td>{{ $b->scheduled_date?->format('d/m/Y') }}</td>
+                <td><x-status-badge :status="$b->status" /></td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table></div>
+@endif
 </section>
 @endsection

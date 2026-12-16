@@ -4,6 +4,9 @@ use App\Models\Artisan;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ArtisanController;
+use App\Http\Controllers\Admin\DashboardController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -18,19 +21,30 @@ use Illuminate\Support\Facades\Route;
 | - admin.artisans.approve / suspend / verify
 */
 
+// Route::middleware(['auth', 'role:admin'])
+//     ->prefix('admin')
+//     ->name('admin.')
+//     ->group(function () {
+//         Route::get('/', function () {
+//             $stats = [
+//                 'categories_total' => Category::count(),
+//                 'categories_active' => Category::where('active', true)->count(),
+//                 'users_total' => User::count(),
+//                 'artisans_total' => Artisan::count(),
+//                 'artisans_pending' => Artisan::where('validation_status', Artisan::STATUS_PENDING)->count(),
+//             ];
+
+//             return view('admin.dashboard', compact('stats'));
+//         })->name('dashboard');
+//     });
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::get('/', function () {
-            $stats = [
-                'categories_total' => Category::count(),
-                'categories_active' => Category::where('active', true)->count(),
-                'users_total' => User::count(),
-                'artisans_total' => Artisan::count(),
-                'artisans_pending' => Artisan::where('validation_status', Artisan::STATUS_PENDING)->count(),
-            ];
-
-            return view('admin.dashboard', compact('stats'));
-        })->name('dashboard');
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/artisans', [ArtisanController::class, 'index'])->name('artisans.index');
+        Route::post('/artisans/{artisan}/approve', [ArtisanController::class, 'approve'])->name('artisans.approve');
+        Route::post('/artisans/{artisan}/suspend', [ArtisanController::class, 'suspend'])->name('artisans.suspend');
+        Route::post('/artisans/{artisan}/reject', [ArtisanController::class, 'reject'])->name('artisans.reject');
+        Route::post('/artisans/{artisan}/verify', [ArtisanController::class, 'toggleVerified'])->name('artisans.verify');
     });
