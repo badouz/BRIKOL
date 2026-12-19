@@ -20,6 +20,7 @@ class Booking extends Model
         'guest_name',
         'guest_phone',
         'description',
+        'neighborhood', // AJOUT
         'address',
         'scheduled_date',
         'scheduled_time',
