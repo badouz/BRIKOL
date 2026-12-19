@@ -10,7 +10,7 @@ class CategoryController extends Controller
     {
         $categories = Category::where('active', true)
             ->whereNull('parent_id')
-            ->with(['children' => fn ($query) => $query->where('active', true)->orderBy('display_order')])
+            ->with(['children' => fn($query) => $query->where('active', true)->orderBy('display_order')])
             ->orderBy('display_order')
             ->get();
 
@@ -23,9 +23,15 @@ class CategoryController extends Controller
 
         $category->load([
             'parent',
-            'children' => fn ($query) => $query->where('active', true)->orderBy('display_order'),
+            'children' => fn($query) => $query->where('active', true)->orderBy('display_order'),
         ]);
 
+        if (method_exists($category, 'artisans')) {
+            $category->loadMissing(['children', 'artisans.user']);
+        } else {
+            $category->loadMissing(['children']);
+        }
+        
         return view('categories.show', compact('category'));
     }
 }
